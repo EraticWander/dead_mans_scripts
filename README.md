@@ -1,6 +1,6 @@
 # Dead Man's Scripts (`dead_mans_scripts`)
 
-A Flask web application and utility suite for encrypting and hiding secret messages or files inside images using cryptographic steganography (`cryptosteganography`), paired with a TrueNAS API v2.0 integration client for automated NAS dataset/system management.
+A Flask web application and utility suite for encrypting and hiding secret messages or files inside images using AES-256-CBC cryptographic steganography (`pycryptodomex` + `pillow`, compatible with the `cryptosteganography` format), paired with a TrueNAS API v2.0 integration client for automated NAS dataset/system management.
 
 ---
 
@@ -25,7 +25,7 @@ A Flask web application and utility suite for encrypting and hiding secret messa
 ```text
 dead_mans_scripts/
 ├── app.py                 # Flask web server for encoding/decoding steganographic images
-├── imageencryptor.py      # CryptoSteganography wrapper class (encrypt/decrypt text & files)
+├── imageencryptor.py      # AES-256-CBC + LSB steganography wrapper (cryptosteganography-compatible)
 ├── truenas_api.py         # TrueNAS API v2.0 client wrapper
 ├── Dockerfile             # Production container image definition
 ├── docker-compose.yml     # Docker Compose service configuration
@@ -109,9 +109,9 @@ Once running, open `http://localhost:5000` in your browser:
 ## Credits, Acknowledgments & External Sources
 
 - **[`cryptosteganography`](https://github.com/computationalcore/cryptosteganography)** *(MIT License)*  
-  Created by **computationalcore**. Provides the high-level Python interface for encrypting messages/files with AES-256 and embedding them inside images.
-- **[`Stegano`](https://github.com/cedricbonhomme/Stegano)** *(GPL-3.0 License)* & **[`PyCryptodome`](https://github.com/Legrandin/pycryptodome)** *(BSD-2-Clause License)*  
-  Authored by **Cédric Bonhomme** (`Stegano`) and **Helder Eijs** (`PyCryptodome`), providing the underlying Least Significant Bit (LSB) steganography algorithms and AES cryptographic primitives used by `cryptosteganography`.
+  Created by **computationalcore**. Inspired the original AES-256 + LSB steganography wire format preserved by `imageencryptor.py`.
+- **[`Pillow`](https://github.com/python-pillow/Pillow)** *(MIT-CMU License)* & **[`PyCryptodome`](https://github.com/Legrandin/pycryptodome)** *(BSD-2-Clause License)*  
+  Provides image processing/LSB embedding (`Pillow`) and AES-256-CBC cryptographic primitives (`PyCryptodome` / `pycryptodomex`) used directly by `imageencryptor.py`.
 - **[TrueNAS REST API v2.0](https://www.truenas.com/docs/api/)**  
   Official REST API specification by **iXsystems** used by `truenas_api.py` for automated NAS management.
 - **[Flask](https://github.com/pallets/flask)** *(BSD-3-Clause License)* & **[`python-dotenv`](https://github.com/theskumar/python-dotenv)** *(BSD-3-Clause License)*  
